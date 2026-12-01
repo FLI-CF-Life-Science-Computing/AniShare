@@ -95,3 +95,46 @@ group by BreedingAnimal.id
 ;
 
 
+-- TICKATLAB_TEST_ANISHARE.VTAGINDEXRECORD source
+
+CREATE OR REPLACE FORCE EDITIONABLE VIEW "TICKATLAB_TEST_ANISHARE"."VTAGINDEXRECORD" ("ID", "TAG", "OBJECTID", "TYPENAME", "COLOR") AS 
+  select  ROWNUM AS ID, TAG, OBJECTID, TYPENAME, COLOR  from tickatlab_test.TAGINDEXRECORD;
+
+CREATE OR REPLACE EDITIONABLE TRIGGER "TICKATLAB_TEST_ANISHARE"."TRG_VTAGINDEXRECORD_INSERT" 
+INSTEAD OF INSERT ON VTAGINDEXRECORD
+FOR EACH ROW
+BEGIN
+    -- Hier schreibst du in die echte physikalische Tabelle
+    INSERT INTO "TICKATLAB_TEST"."TAGINDEXRECORD" (TAG,OBJECTID,TYPENAME,COLOR) 
+    VALUES (:NEW.TAG, :NEW.OBJECTID,:NEW.TYPENAME,:NEW.COLOR);
+END;
+/
+ALTER TRIGGER "TICKATLAB_TEST_ANISHARE"."TRG_VTAGINDEXRECORD_INSERT" ENABLE;
+
+-- TICKATLAB_TEST_ANISHARE.VTAGRECORD source
+
+CREATE OR REPLACE FORCE EDITIONABLE VIEW "TICKATLAB_TEST_ANISHARE"."VTAGRECORD" ("ID", "TAGS", "TYPENAME") AS 
+  select  ID, TAGS, TYPENAME  from tickatlab_test.TAGRECORD;
+
+
+  -- TICKATLAB_TEST_ANISHARE.VTEAMNAME source
+
+CREATE OR REPLACE FORCE EDITIONABLE VIEW "TICKATLAB_TEST_ANISHARE"."VTEAMNAME" ("ID", "NAME") AS 
+  select  team.id,
+        team.name
+        from tickatlab_test.TEAMRECORD team;
+
+
+-- TICKATLAB_TEST_ANISHARE.VUSERROLES source
+
+CREATE OR REPLACE FORCE EDITIONABLE VIEW "TICKATLAB_TEST_ANISHARE"."VUSERROLES" ("ID", "USERID", "ROLE", "ROLEID", "ROLENAME") AS 
+  select rownum as id,
+       vuser.id as userid,
+       basetable.objectid as role,
+       basetable.id as roleid,
+       basetable.name as rolename
+        from tickatlab_test.vuser inner join tickatlab_test.baserelation 
+            on tickatlab_test.vuser.id = tickatlab_test.baserelation.childid 
+            inner join tickatlab_test.basetable 
+            on tickatlab_test.baserelation.parentid = tickatlab_test.basetable.id 
+            where tickatlab_test.baserelation.relationelementtypeid = 20000081;

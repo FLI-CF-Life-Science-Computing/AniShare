@@ -51,7 +51,7 @@ class Job(HourlyJob):
                 fish = Fish.objects.using(fishdb).get(id=fish_id)
                 animal = Animal()
                 animal.animal_type = 'fish'
-                animal.fish_id = str(fish.id)
+                animal.fish_id = fish.id
                 if (fish.identifier1 != ""):
                     animal.database_id = fish.animalnumber+"//"+fish.identifier1
                 else:
