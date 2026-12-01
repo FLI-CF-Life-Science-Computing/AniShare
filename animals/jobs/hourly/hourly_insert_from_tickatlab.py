@@ -44,7 +44,7 @@ class Job(HourlyJob):
                     animal.new_owner = ""
                     animal.save()
                 else:
-                    imported_fish_ids.append(int(animal.fish_id)) # Don't import the fish again
+                    imported_fish_ids.append(animal.fish_id) # Don't import the fish again
 
             fish_ids_left = set(fishids) - set(imported_fish_ids) # Get the fish ids that are not yet in AniShare
             for fish_id in fish_ids_left:
@@ -79,7 +79,7 @@ class Job(HourlyJob):
                     new_location.save()
                     animal.location       = Location.objects.get(name=fish.location)
                 animal.line           = fish.strain
-                try:        
+                try:
                     animal.responsible_person = Person.objects.get(name=fish.responsible)
                 except Person.DoesNotExist:
                     new_person = Person()
