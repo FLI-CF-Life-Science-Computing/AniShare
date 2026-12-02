@@ -48,7 +48,7 @@ class Job(HourlyJob):
             fish_ids_left = set(fishids) - set(imported_fish_ids) # Get the fish ids that are not yet in AniShare
             for fish_id in fish_ids_left:
                 fish = Fish.objects.using(fishdb).get(id=fish_id)
-                if fish.responsible == "":
+                if not fish.responsible:
                     logger.debug('Fish {} has no responsible person'.format(fish.animalnumber))
                     send_mail("AniShare Importscriptfehler hourly_insert_from_tickatlab_testsystem.py", 'Fish {} has no responsible person'.format(fish.animalnumber), ADMIN_EMAIL, [ADMIN_EMAIL])
                     continue
