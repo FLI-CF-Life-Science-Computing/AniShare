@@ -45,12 +45,13 @@ class Job(HourlyJob):
                     animal.save()
                 else:
                     imported_fish_ids.append(animal.fish_id) # Don't import the fish again
-            print("fishids: {}".format(fishids))
-            print("imported_fish_ids: {}".format(imported_fish_ids))
             fish_ids_left = set(fishids) - set(imported_fish_ids) # Get the fish ids that are not yet in AniShare
-            print("fish_ids_left: {}".format(fish_ids_left))
             for fish_id in fish_ids_left:
                 fish = Fish.objects.using(fishdb).get(id=fish_id)
+                if fish.responsible == "":
+                    logger.debug('Fish {} has no responsible person'.format(fish.animalnumber))
+                    send_mail("AniShare Importscriptfehler hourly_insert_from_tickatlab_testsystem.py", 'Fish {} has no responsible person'.format(fish.animalnumber), ADMIN_EMAIL, [ADMIN_EMAIL])
+                    continue
                 animal = Animal()
                 animal.animal_type = 'fish'
                 animal.fish_id = fish.id
