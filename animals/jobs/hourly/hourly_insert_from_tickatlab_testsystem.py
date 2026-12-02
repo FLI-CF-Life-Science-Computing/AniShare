@@ -50,7 +50,7 @@ class Job(HourlyJob):
                 fish = Fish.objects.using(fishdb).get(id=fish_id)
                 if len(fish.responsible) == 1:
                     logger.debug('Fish {} has no responsible person'.format(fish.animalnumber))
-                    send_mail("AniShare Importscriptfehler hourly_insert_from_tickatlab_testsystem.py", 'Fish {} has no responsible person'.format(fish.animalnumber), ADMIN_EMAIL, [ADMIN_EMAIL])
+                    send_mail("AniShare2 import tickatlab no Responsible User", 'Fish {} has no responsible person'.format(fish.animalnumber), ADMIN_EMAIL, [ADMIN_EMAIL])
                     continue
                 animal = Animal()
                 animal.animal_type = 'fish'
@@ -64,6 +64,8 @@ class Job(HourlyJob):
                 animal.available_from = datetime.now().date()
                 animal.available_to = datetime.now().date() + timedelta(days=365)
                 animal.licence_number = fish.license
+                if fish.license[0:3] == "§11":
+                    animal.licence_paragraph11 = True
                 animal.day_of_birth   = fish.dob
                 animal.comment        = fish.tag
                 if fish.specie == 40291147:   # It is a Notobranchius

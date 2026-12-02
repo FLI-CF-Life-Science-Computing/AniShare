@@ -697,6 +697,8 @@ def importfishtoanishare(request):
             new_fish.available_from = availablefromlist[i]
             new_fish.available_to   = availabletolist[i]
             new_fish.licence_number = dataset.license
+            if dataset.license[0:3] == "§11":
+                new_fish.licence_paragraph11 = True
             new_fish.day_of_birth   = dataset.dob
             if new_fish.comment:
                 new_fish.comment        = new_fish.comment + '\n' + dataset.tag

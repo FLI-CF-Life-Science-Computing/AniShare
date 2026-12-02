@@ -1,3 +1,4 @@
+from anishare.settings import ADMIN_EMAIL
 from django_extensions.management.jobs import HourlyJob
 
 
@@ -49,6 +50,10 @@ class Job(HourlyJob):
             fish_ids_left = set(fishids) - set(imported_fish_ids) # Get the fish ids that are not yet in AniShare
             for fish_id in fish_ids_left:
                 fish = Fish.objects.using(fishdb).get(id=fish_id)
+                if len(fish.responsible) == 1:
+                    logger.debug('Fish {} has no responsible person'.format(fish.animalnumber))
+                    send_mail("AniShare import tickatlab no Responsible User", 'Fish {} has no responsible person'.format(fish.animalnumber), ADMIN_EMAIL, [ADMIN_EMAIL])
+                    continue
                 animal = Animal()
                 animal.animal_type = 'fish'
                 animal.fish_id = fish.id
@@ -61,6 +66,8 @@ class Job(HourlyJob):
                 animal.available_from = datetime.now().date()
                 animal.available_to = datetime.now().date() + timedelta(days=365)
                 animal.licence_number = fish.license
+                if fish.license[0:3] == "§11":
+                    animal.licence_paragraph11 = True
                 animal.day_of_birth   = fish.dob
                 animal.comment        = fish.tag
                 if fish.specie == 40291147:   # It is a Notobranchius
