@@ -34,7 +34,6 @@ class Job(HourlyJob):
             # Get all fish from the tickatlab team and check if they are already in AniShare. If not, insert them into AniShare.
             fishlist = Fish.objects.using(fishdb).all().filter(teamid=fishteam.id).order_by('id')
             fishids = [fish.id for fish in fishlist] # Save only the fish ids
-            print("fishids: {}".format(fishids))
             imported_fish_list = Animal.objects.filter(animal_type='fish').filter(fish_id__in=fishids) # Get all fish that are already in AniShare
             imported_fish_ids = []
             for animal in imported_fish_list:
@@ -46,7 +45,8 @@ class Job(HourlyJob):
                     animal.save()
                 else:
                     imported_fish_ids.append(animal.fish_id) # Don't import the fish again
-
+            print("fishids: {}".format(fishids))
+            print("imported_fish_ids: {}".format(imported_fish_ids))
             fish_ids_left = set(fishids) - set(imported_fish_ids) # Get the fish ids that are not yet in AniShare
             print("fish_ids_left: {}".format(fish_ids_left))
             for fish_id in fish_ids_left:
