@@ -250,7 +250,23 @@ def send_email_animal(request):
         messages.add_message(request, messages.SUCCESS, 'An Email has been sent to <{}> and <{}>.'.format(animal.responsible_person.email, animal.responsible_person2.email))
     else:
         messages.add_message(request, messages.SUCCESS, 'An Email has been sent to <{}>.'.format(animal.responsible_person.email))
-
+    try:
+        if getattr(settings, "TEST_ENVIRONMENT", False) == True:
+            fishdb = 'fishdb_test'
+        else:
+            fishdb = "fishdb"
+        if len(sAnimal.fish_id) > 0:
+            if Fish.objects.using(fishdb).filter(id=sAnimal.fish_id).exists():
+                fish = Fish.objects.using(fishdb).get(id=sAnimal.fish_id)
+                new_tag_index_record = FishTagIndexRecord()
+                new_tag_index_record.tag = 'Claimed '+datetime.now().strftime("%d.%m.%Y")
+                new_tag_index_record.objectid = fish.id
+                new_tag_index_record.typename = 'Atune.Data.Tickatlab.Breeding.Model.Animal'
+                new_tag_index_record.color = 16727308
+                new_tag_index_record.save(using=fishdb)
+    except BaseException as e:
+        ADMIN_EMAIL = getattr(settings, "ADMIN_EMAIL", None)
+        send_mail("AniShare Exception create Tag after claiming", 'Fehler {} in Zeile {}'.format(e,sys.exc_info()[2].tb_lineno), ADMIN_EMAIL, [ADMIN_EMAIL])
     return HttpResponseRedirect('/')
 
 def send_email_organ(request):
