@@ -34,7 +34,7 @@ class Job(HourlyJob):
             fishids_tickatlab = [fish.id for fish in fishlist_tickatlab]
             animals = Animal.objects.filter(animal_type='fish').filter(available_to__gt=datetime.now().date())
             for fish in animals:
-                if int(fish.fish_id) in fishids_tickatlab:
+                if fish.fish_id in fishids_tickatlab:
                     continue
                 else:
                     logger.debug('Fish {} is no longer available in Tickatlab, setting available_to to today'.format(fish.fish_id))
