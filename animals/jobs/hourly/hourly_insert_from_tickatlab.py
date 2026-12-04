@@ -1,3 +1,4 @@
+from animals.models import Animal
 from anishare.settings import ADMIN_EMAIL
 from django_extensions.management.jobs import HourlyJob
 
@@ -54,6 +55,17 @@ class Job(HourlyJob):
                     logger.debug('Fish {} has no responsible person'.format(fish.animalnumber))
                     send_mail("AniShare import tickatlab no Responsible User", 'Fish {} has no responsible person'.format(fish.animalnumber), ADMIN_EMAIL, [ADMIN_EMAIL])
                     continue
+                if (Animal.objects.filter(fish_id=fish.id).count() > 0):
+                    try:
+                        animal = Animal.objects.get(fish_id=fish.id)
+                    except BaseException as e:
+                        send_mail("AniShare Importscriptfehler hourly_insert_from_tickatlab.py", 'Fehler {} in Zeile {}'.format(e,sys.exc_info()[2].tb_lineno), ADMIN_EMAIL, [ADMIN_EMAIL])
+                        continue
+                else:
+                    animal = Animal()
+                    animal.animal_type  = 'fish'
+                    animal.fish_id      = fish.id
+                    animal.comment      = fish.tag
                 animal = Animal()
                 animal.animal_type = 'fish'
                 animal.fish_id = fish.id
@@ -69,7 +81,6 @@ class Job(HourlyJob):
                 if fish.license[0:3] == "§11":
                     animal.licence_paragraph11 = True
                 animal.day_of_birth   = fish.dob
-                animal.comment        = fish.tag
                 if fish.specie == 40291147:   # It is a Notobranchius
                     animal.fish_specie = 'n'
                 elif fish.specie == 40291120:
