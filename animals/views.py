@@ -1297,7 +1297,7 @@ def send_email_animals(request):  # send a mail to the responsible persons of th
                         fishdb = 'fishdb_test'
                     else:
                         fishdb = "fishdb"
-                    if len(sAnimal.fish_id) > 0:
+                    if sAnimal.fish_id:
                         if Fish.objects.using(fishdb).filter(id=sAnimal.fish_id).exists():
                             fish = Fish.objects.using(fishdb).get(id=sAnimal.fish_id)
                             new_tag_index_record = FishTagIndexRecord()
