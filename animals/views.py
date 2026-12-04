@@ -255,7 +255,7 @@ def send_email_animal(request):
             fishdb = 'fishdb_test'
         else:
             fishdb = "fishdb"
-        if len(animal.fish_id) > 0:
+        if animal.fish_id:
             if Fish.objects.using(fishdb).filter(id=animal.fish_id).exists():
                 fish = Fish.objects.using(fishdb).get(id=animal.fish_id)
                 new_tag_index_record = FishTagIndexRecord()
