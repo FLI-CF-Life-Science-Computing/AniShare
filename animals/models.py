@@ -333,7 +333,7 @@ class FishCV(models.Model):
 
     class Meta:
         managed = False
-        db_table = 'CURRICULUMVITAE'
+        db_table = 'VCURRICULUMVITAE'
 
 class FishPeople(models.Model):
     id = models.IntegerField(db_column='ID', primary_key=True)
