@@ -298,6 +298,43 @@ class FishTagRecord(models.Model):
             managed = False
             db_table = 'VTAGRECORD'
 
+class FishCV(models.Model):
+    id = models.IntegerField(db_column='ID', primary_key=True)
+    typeid = models.IntegerField(db_column='TYPEID', blank=False, null=False)
+    locked = models.IntegerField(db_column='LOCKED', blank=False, null=False, default=0)
+    typename = models.CharField(db_column='TYPENAME', max_length=255, blank=True, null=True, default='CHANGE')
+    changedatafield = models.CharField(db_column='CHANGEDATAFIELD', max_length=255, blank=True, null=True, default='TAGS')
+    recordstateid = models.IntegerField(db_column='RECORDSTATEID', blank=False, null=False, default=20000002)
+    state = models.CharField(db_column='STATE', max_length=255, blank=False, null=False, default='BreedingWorkflow.Ready')
+    statestat = models.DateTimeField(db_column='STATESTAT', blank=False, null=False, default=datetime.now)
+    statesetby = models.IntegerField(db_column='STATESETBY', blank=False, null=False)
+    startdate = models.DateTimeField(db_column='STARTDATE', blank=False, null=False, default=datetime.today)
+    finishdate = models.DateTimeField(db_column='FINISHDATE', blank=False, null=False, default=datetime.today)
+    reason = models.IntegerField(db_column='REASON', blank=False, null=False, default=0)
+    numbervalue = models.IntegerField(db_column='NUMBERVALUE', blank=True, null=True, default=16777215)
+    oldnumbervalue = models.IntegerField(db_column='OLDNUMBERVALUE', blank=True, null=True)
+    inactive = models.IntegerField(db_column='INACTIVE', blank=False, null=False, default=0)
+    inherited = models.IntegerField(db_column='INHERITED', blank=False, null=False, default=0)
+    visible = models.IntegerField(db_column='VISIBLE', blank=False, null=False, default=1)
+    updategroupid = models.IntegerField(db_column='UPDATEGROUPID', blank=False, null=False, auto_created=True)
+    referencid = models.IntegerField(db_column='REFERENCEID', blank=True, null=True)
+    creationtime = models.DateTimeField(db_column='CREATIONTIME', blank=False, null=False, default=datetime.now)
+    creatorid = models.IntegerField(db_column='CREATORID', blank=False, null=False)
+    modificationtime = models.DateTimeField(db_column='MODIFICATIONTIME', blank=False, null=False, default=datetime.now)
+    modificatorid = models.IntegerField(db_column='MODIFICATORID', blank=False, null=False)
+    ownerid = models.IntegerField(db_column='OWNERID', blank=False, null=False)
+    changeinformation = models.CharField(db_column='CHANGEINFORMATION', max_length=4000, blank=True, null=True)
+    stringvalue = models.CharField(db_column='STRINGVALUE', max_length=4000, blank=True, null=True)
+    oldstringvalue = models.CharField(db_column='OLDSTRINGVALUE', max_length=4000, blank=True, null=True)
+    taskid = models.IntegerField(db_column='TASKID', blank=True, null=True, default=41510810)
+    isinternal = models.IntegerField(db_column='ISINTERNAL', blank=False, null=False, default=0)
+
+
+
+    class Meta:
+        managed = False
+        db_table = 'CURRICULUMVITAE'
+
 class FishPeople(models.Model):
     id = models.IntegerField(db_column='ID', primary_key=True)
     login = models.CharField(db_column='LOGIN', max_length=255)
