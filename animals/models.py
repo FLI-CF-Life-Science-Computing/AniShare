@@ -306,7 +306,7 @@ class FishCV(models.Model):
     changedatafield = models.CharField(db_column='CHANGEDATAFIELD', max_length=255, blank=True, null=True, default='TAGS')
     recordstateid = models.IntegerField(db_column='RECORDSTATEID', blank=False, null=False, default=20000002)
     state = models.CharField(db_column='STATE', max_length=255, blank=False, null=False, default='BreedingWorkflow.Ready')
-    statestat = models.DateTimeField(db_column='STATESTAT', blank=False, null=False, default=datetime.now)
+    statesetat = models.DateTimeField(db_column='STATESETAT', blank=False, null=False, default=datetime.now)
     statesetby = models.IntegerField(db_column='STATESETBY', blank=False, null=False)
     startdate = models.DateTimeField(db_column='STARTDATE', blank=False, null=False, default=datetime.today)
     finishdate = models.DateTimeField(db_column='FINISHDATE', blank=False, null=False, default=datetime.today)
@@ -328,8 +328,6 @@ class FishCV(models.Model):
     oldstringvalue = models.CharField(db_column='OLDSTRINGVALUE', max_length=4000, blank=True, null=True)
     taskid = models.IntegerField(db_column='TASKID', blank=True, null=True, default=41510810)
     isinternal = models.IntegerField(db_column='ISINTERNAL', blank=False, null=False, default=0)
-
-
 
     class Meta:
         managed = False
