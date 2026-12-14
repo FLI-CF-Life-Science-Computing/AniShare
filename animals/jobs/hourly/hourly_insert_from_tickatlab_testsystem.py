@@ -118,20 +118,22 @@ class Job(HourlyJob):
                 new_tag_index_record.color = 16777215
                 new_tag_index_record.save(using=fishdb)
 
+                cursor.execute("SELECT NVL(MAX(ID), 0) + 1 FROM TICKATLAB_TEST.CURRICULUMVITAE")
+                next_id = cursor.fetchone()[0]
                 with connections[fishdb].cursor() as cursor:
                     cursor.execute("""
                         INSERT INTO TICKATLAB_TEST.CURRICULUMVITAE (
-                            TYPEID, LOCKED, TYPENAME, CHANGEDDATAFIELD, RECORDSTATEID,
+                            ID, TYPEID, LOCKED, TYPENAME, CHANGEDDATAFIELD, RECORDSTATEID,
                             STATE, STATESETAT, STATESETBY, STARTDATE, FINISHDATE, REASON,
                             NUMBERVALUE, INACTIVE, INHERITED, VISIBLE, UPDATEGROUPID,
                             REFERENCEID, CREATIONTIME, CREATORID, MODIFICATIONTIME,
                             MODIFICATORID, OWNERID, CHANGEINFORMATION, STRINGVALUE, TASKID, ISINTERNAL
                         ) VALUES (
-                            %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                            %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
                             %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
                         )
                     """, [
-                        6, 0, "CHANGE", "TAGS", 20000002,
+                        next_id, 6, 0, "CHANGE", "TAGS", 20000002,
                         "BreedingWorkflow.Ready", datetime.now(), 41615957, datetime.now(), datetime.now(), 0,
                         16777215, 0, 0, 1, 0,
                         fish.id, datetime.now(), 41615957, datetime.now(),
