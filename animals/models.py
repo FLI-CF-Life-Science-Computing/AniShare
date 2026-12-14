@@ -299,7 +299,7 @@ class FishTagRecord(models.Model):
             db_table = 'VTAGRECORD'
 
 class FishCV(models.Model):
-    id = models.IntegerField(db_column='ID', primary_key=True)
+    id = models.AutoField(db_column='ID', primary_key=True)
     typeid = models.IntegerField(db_column='TYPEID', blank=False, null=False)
     locked = models.IntegerField(db_column='LOCKED', blank=False, null=False, default=0)
     typename = models.CharField(db_column='TYPENAME', max_length=255, blank=True, null=True, default='CHANGE')
