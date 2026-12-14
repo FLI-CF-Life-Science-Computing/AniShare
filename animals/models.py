@@ -316,7 +316,7 @@ class FishCV(models.Model):
     inactive = models.IntegerField(db_column='INACTIVE', blank=False, null=False, default=0)
     inherited = models.IntegerField(db_column='INHERITED', blank=False, null=False, default=0)
     visible = models.IntegerField(db_column='VISIBLE', blank=False, null=False, default=1)
-    updategroupid = models.IntegerField(db_column='UPDATEGROUPID', blank=False, null=False, auto_created=True)
+    updategroupid = models.IntegerField(db_column='UPDATEGROUPID', blank=False, null=False)
     referencid = models.IntegerField(db_column='REFERENCEID', blank=True, null=True)
     creationtime = models.DateTimeField(db_column='CREATIONTIME', blank=False, null=False, default=datetime.now)
     creatorid = models.IntegerField(db_column='CREATORID', blank=False, null=False)
@@ -331,7 +331,7 @@ class FishCV(models.Model):
 
     class Meta:
         managed = False
-        db_table = 'VCURRICULUMVITAE'
+        db_table = 'TICKATLAB_TEST.VCURRICULUMVITAE'
 
 class FishPeople(models.Model):
     id = models.IntegerField(db_column='ID', primary_key=True)

@@ -6,7 +6,8 @@ class Job(HourlyJob):
 
     def execute(self):
         from django.core import management
-        from ...models import FishTeamName, Fish, Animal, FishMutation, Location, Person, Lab, FishTagIndexRecord, FishTagRecord, FishCV
+        from django.db import connections
+        from ...models import FishTeamName, Fish, Animal, FishMutation, Location, Person, Lab, FishTagIndexRecord, FishTagRecord, FishCV, 
         from django.contrib.auth.models import User
         from django.core.mail import EmailMultiAlternatives, send_mail
         from datetime import datetime, timedelta
@@ -14,6 +15,7 @@ class Job(HourlyJob):
         import logging
         import sys
         import requests
+        
 
         fishdb = 'fishdb_test'
         logger = logging.getLogger('myscriptlogger')
@@ -115,25 +117,28 @@ class Job(HourlyJob):
                 new_tag_index_record.typename = 'Atune.Data.Tickatlab.Breeding.Model.Animal'
                 new_tag_index_record.color = 16777215
                 new_tag_index_record.save(using=fishdb)
-
-                new_cv = FishCV()
-                new_cv.typeid           = 6
-                new_cv.locked           = 0
-                new_cv.typename         = "CHANGE"
-                new_cv.changeddatafield  = "TAGS"
-                new_cv.recordstateid    = 20000002
-                new_cv.state            = "BreedingWorkflow.Ready"
-                new_cv.statesetby       = 41615957
-                new_cv.reason           = 0
-                new_cv.numbervalue      = 16777215
-                new_cv.referencid       = fish.id
-                new_cv.creatorid        = 41615957
-                new_cv.modificatorid    = 41615957
-                new_cv.ownerid          = 41615957
-                new_cv.changeinformation = "Tag {} wurde hinzugefügt".format(new_tag_index_record.tag)
-                new_cv.stringvalue      = new_tag_index_record.tag
-                new_cv.taskid           = 41510810
-                new_cv.save(using=fishdb)
+                
+                with connections[fishdb].cursor() as cursor:
+                    cursor.execute("""
+                        INSERT INTO TICKATLAB_TEST.CURRICULUMVITAE (
+                            TYPEID, LOCKED, TYPENAME, CHANGEDDATAFIELD, RECORDSTATEID,
+                            STATE, STATESETAT, STATESETBY, STARTDATE, FINISHDATE, REASON,
+                            NUMBERVALUE, INACTIVE, INHERITED, VISIBLE, UPDATEGROUPID,
+                            REFERENCEID, CREATIONTIME, CREATORID, MODIFICATIONTIME,
+                            MODIFICATORID, OWNERID, CHANGEINFORMATION, STRINGVALUE, TASKID, ISINTERNAL
+                        ) VALUES (
+                            %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                            %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
+                        )
+                    """, [
+                        6, 0, "CHANGE", "TAGS", 20000002,
+                        "BreedingWorkflow.Ready", datetime.now(), 41615957, datetime.now(), datetime.now(), 0,
+                        16777215, 0, 0, 1, 0,
+                        fish.id, datetime.now(), 41615957, datetime.now(),
+                        41615957, 41615957,
+                        "Tag {} wurde hinzugefügt".format(new_tag_index_record.tag),
+                        new_tag_index_record.tag, 41510810, 0,
+                    ])
 
 
 
