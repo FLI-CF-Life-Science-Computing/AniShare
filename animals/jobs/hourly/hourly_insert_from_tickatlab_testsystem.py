@@ -7,7 +7,7 @@ class Job(HourlyJob):
     def execute(self):
         from django.core import management
         from django.db import connections
-        from ...models import FishTeamName, Fish, Animal, FishMutation, Location, Person, Lab, FishTagIndexRecord, FishTagRecord, FishCV, 
+        from ...models import FishTeamName, Fish, Animal, FishMutation, Location, Person, Lab, FishTagIndexRecord, FishTagRecord, FishCV
         from django.contrib.auth.models import User
         from django.core.mail import EmailMultiAlternatives, send_mail
         from datetime import datetime, timedelta
@@ -117,7 +117,7 @@ class Job(HourlyJob):
                 new_tag_index_record.typename = 'Atune.Data.Tickatlab.Breeding.Model.Animal'
                 new_tag_index_record.color = 16777215
                 new_tag_index_record.save(using=fishdb)
-                
+
                 with connections[fishdb].cursor() as cursor:
                     cursor.execute("""
                         INSERT INTO TICKATLAB_TEST.CURRICULUMVITAE (
