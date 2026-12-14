@@ -303,7 +303,7 @@ class FishCV(models.Model):
     typeid = models.IntegerField(db_column='TYPEID', blank=False, null=False)
     locked = models.IntegerField(db_column='LOCKED', blank=False, null=False, default=0)
     typename = models.CharField(db_column='TYPENAME', max_length=255, blank=True, null=True, default='CHANGE')
-    changedatafield = models.CharField(db_column='CHANGEDATAFIELD', max_length=255, blank=True, null=True, default='TAGS')
+    changeddatafield = models.CharField(db_column='CHANGEDDATAFIELD', max_length=255, blank=True, null=True, default='TAGS')
     recordstateid = models.IntegerField(db_column='RECORDSTATEID', blank=False, null=False, default=20000002)
     state = models.CharField(db_column='STATE', max_length=255, blank=False, null=False, default='BreedingWorkflow.Ready')
     statesetat = models.DateTimeField(db_column='STATESETAT', blank=False, null=False, default=datetime.now)

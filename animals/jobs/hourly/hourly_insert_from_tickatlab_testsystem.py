@@ -120,7 +120,7 @@ class Job(HourlyJob):
                 new_cv.typeid           = 6
                 new_cv.locked           = 0
                 new_cv.typename         = "CHANGE"
-                new_cv.changedatafield  = "TAGS"
+                new_cv.changeddatafield  = "TAGS"
                 new_cv.recordstateid    = 20000002
                 new_cv.state            = "BreedingWorkflow.Ready"
                 new_cv.statesetby       = 41615957
