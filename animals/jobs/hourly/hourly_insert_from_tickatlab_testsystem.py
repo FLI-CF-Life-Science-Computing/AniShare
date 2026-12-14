@@ -118,9 +118,10 @@ class Job(HourlyJob):
                 new_tag_index_record.color = 16777215
                 new_tag_index_record.save(using=fishdb)
 
-                cursor.execute("SELECT NVL(MAX(ID), 0) + 1 FROM TICKATLAB_TEST.CURRICULUMVITAE")
-                next_id = cursor.fetchone()[0]
+                
                 with connections[fishdb].cursor() as cursor:
+                    cursor.execute("SELECT NVL(MAX(ID), 0) + 1 FROM TICKATLAB_TEST.CURRICULUMVITAE")
+                    next_id = cursor.fetchone()[0]
                     cursor.execute("""
                         INSERT INTO TICKATLAB_TEST.CURRICULUMVITAE (
                             ID, TYPEID, LOCKED, TYPENAME, CHANGEDDATAFIELD, RECORDSTATEID,
