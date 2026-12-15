@@ -346,10 +346,11 @@ class AnimalCV(models.Model):
     responsibleid       = models.IntegerField(db_column='RESPONSIBLEID', blank=False, null=False)
     stockid             = models.IntegerField(db_column='STOCKID', blank=True, null=True)
     numberofreferencedanimals = models.IntegerField(db_column='NUMBEROFREFERENCEDANIMALS', blank=True, null=True)
-    numberofcages       = models.IntegerField(db_column='NUMBEROFCAGES', blank=True, null=True)
-    groupsize           = models.IntegerField(db_column='GROUPSIZE', blank=True, null=True)
+    numberofcages       = models.IntegerField(db_column='NUMBEROFCAGES', blank=False, null=False, default = 1)
+    groupsize           = models.IntegerField(db_column='GROUPSIZE', blank=False, null=False, default = 0)
     severityid          = models.IntegerField(db_column='SEVERITYID', blank=True, null=True)
     severitynumber     = models.IntegerField(db_column='SEVERITYNUMBER', blank=True, null=True)
+    calculationbase     = models.CharField(db_column='CALCULATIONBASE', max_length=255, blank=False, null=False, default='GROUPSIZE')
 
     class Meta:
         managed = False

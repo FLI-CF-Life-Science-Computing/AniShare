@@ -133,6 +133,7 @@ class Job(HourlyJob):
                     animalcv.projectnumberid    = fish.projectnumberid
                     animalcv.responsibleid      = fish.responsibleid
                     animalcv.curriculumvitaeid  = next_id
+                    
                     animalcv.save(using=fishdb)
                     cursor.execute("""
                         INSERT INTO TICKATLAB_TEST.CURRICULUMVITAE (
