@@ -331,7 +331,29 @@ class FishCV(models.Model):
 
     class Meta:
         managed = False
-        db_table = 'TICKATLAB_TEST.VCURRICULUMVITAE'
+        db_table = 'VCURRICULUMVITAE'
+
+class AnimalCV(models.Model):
+    curriculumvitaeid   = models.AutoField(db_column='CURRICULUMVITAEID', primary_key=True)
+    dead                = models.IntegerField(db_column='DEAD', blank=False, null=False, default=0)
+    iscopied            = models.IntegerField(db_column='ISCOPIED', blank=False, null=False, default=0)
+    projectid           = models.IntegerField(db_column='PROJECTID', blank=False, null=False)
+    numberofanimals     = models.IntegerField(db_column='NUMBEROFANIMALS', blank=False, null=False)
+    speciesid           = models.IntegerField(db_column='SPECIESID', blank=True, null=True)
+    strainid            = models.IntegerField(db_column='STRAINID', blank=True, null=True)
+    cagetypeid          = models.IntegerField(db_column='CAGETYPEID', blank=True, null=True)
+    projectnumberid     = models.IntegerField(db_column='PROJECTNUMBERID', blank=True, null=True)
+    responsibleid       = models.IntegerField(db_column='RESPONSIBLEID', blank=False, null=False)
+    stockid             = models.IntegerField(db_column='STOCKID', blank=True, null=True)
+    numberofreferencedanimals = models.IntegerField(db_column='NUMBEROFREFERENCEDANIMALS', blank=True, null=True)
+    numberofcages       = models.IntegerField(db_column='NUMBEROFCAGES', blank=True, null=True)
+    groupsize           = models.IntegerField(db_column='GROUPSIZE', blank=True, null=True)
+    severityid          = models.IntegerField(db_column='SEVERITYID', blank=True, null=True)
+    serveritynumber     = models.IntegerField(db_column='SERVERITYNUMBER', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'VCVANIMAL'
 
 class FishPeople(models.Model):
     id = models.IntegerField(db_column='ID', primary_key=True)
@@ -357,15 +379,19 @@ class Fish(models.Model):
     quantity = models.IntegerField(db_column='QUANTITY')
     dob = models.DateField(db_column='DOB')
     notes = models.CharField(db_column='NOTES', max_length=4000)
+    responsibleid       = models.IntegerField(db_column='RESPONSIBLEID', blank=False, null=False)
     responsible = models.CharField(db_column='RESPONSIBLE', max_length=512)
     responsible_email = models.CharField(db_column='RESPONSIBLE_EMAIL', max_length=512)
     location = models.CharField(db_column='LOCATION', max_length=4000)
+    projectid = models.IntegerField(db_column='PROJECTID', blank=False, null=False)
     license = models.CharField(db_column='LICENSE', max_length=255)
     strain = models.CharField(db_column='STRAIN', max_length=255)
+    strainid = models.IntegerField(db_column='STRAINID', blank=True, null=True)
     teamid = models.CharField(db_column='TEAMID', max_length=255)
     teamname = models.CharField(db_column='TEAMNAME', max_length=255)
     mutation = models.CharField(db_column='MUTATION', max_length=511)
     tag = models.CharField(db_column='TAGS', max_length=1000)
+    projectnumberid  = models.IntegerField(db_column='PROJECTNUMBERID', blank=True, null=True)
     specie = models.IntegerField(db_column='SPECIESID', choices=(('40291147', 'Nothobranchius'), ('40291120', 'Zebrafish')),
                            help_text='Fish specie')
 
