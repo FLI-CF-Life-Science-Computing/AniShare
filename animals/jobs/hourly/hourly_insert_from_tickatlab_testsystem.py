@@ -124,17 +124,6 @@ class Job(HourlyJob):
                 with connections[fishdb].cursor() as cursor:
                     cursor.execute("SELECT NVL(MAX(ID), 0) + 1 FROM TICKATLAB_TEST.CURRICULUMVITAE")
                     next_id = cursor.fetchone()[0]
-                    animalcv = AnimalCV()
-                    animalcv.projectid          = fish.projectid
-                    animalcv.numberofanimals    = fish.quantity
-                    animalcv.numberofreferencedanimals = fish.quantity
-                    animalcv.speciesid          = fish.specie
-                    animalcv.strainid           = fish.strainid
-                    animalcv.projectnumberid    = fish.projectnumberid
-                    animalcv.responsibleid      = fish.responsibleid
-                    animalcv.curriculumvitaeid  = next_id
-                    
-                    animalcv.save(using=fishdb)
                     cursor.execute("""
                         INSERT INTO TICKATLAB_TEST.CURRICULUMVITAE (
                             ID, TYPEID, LOCKED, TYPENAME, CHANGEDDATAFIELD, RECORDSTATEID,
@@ -155,6 +144,17 @@ class Job(HourlyJob):
                         "Tag {} wurde hinzugefügt".format(new_tag_index_record.tag),
                         new_tag_index_record.tag, 41510810, 0,
                     ])
+                    animalcv = AnimalCV()
+                    animalcv.projectid          = fish.projectid
+                    animalcv.numberofanimals    = fish.quantity
+                    animalcv.numberofreferencedanimals = fish.quantity
+                    animalcv.speciesid          = fish.specie
+                    animalcv.strainid           = fish.strainid
+                    animalcv.projectnumberid    = fish.projectnumberid
+                    animalcv.responsibleid      = fish.responsibleid
+                    animalcv.curriculumvitaeid  = next_id
+                    
+                    animalcv.save(using=fishdb)
 
 
 
