@@ -349,7 +349,7 @@ class AnimalCV(models.Model):
     numberofcages       = models.IntegerField(db_column='NUMBEROFCAGES', blank=True, null=True)
     groupsize           = models.IntegerField(db_column='GROUPSIZE', blank=True, null=True)
     severityid          = models.IntegerField(db_column='SEVERITYID', blank=True, null=True)
-    serveritynumber     = models.IntegerField(db_column='SERVERITYNUMBER', blank=True, null=True)
+    severitynumber     = models.IntegerField(db_column='SEVERITYNUMBER', blank=True, null=True)
 
     class Meta:
         managed = False
