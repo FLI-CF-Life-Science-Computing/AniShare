@@ -118,19 +118,22 @@ class Job(HourlyJob):
                 new_tag_index_record.color = 16777215
                 new_tag_index_record.save(using=fishdb)
 
-                animalcv = AnimalCV()
-                animalcv.projectid          = fish.projectid
-                animalcv.numberofanimals    = fish.quantity
-                animalcv.numberofreferencedanimals = fish.quantity
-                animalcv.speciesid          = fish.specie
-                animalcv.strainid           = fish.strainid
-                animalcv.projectnumberid    = fish.projectnumberid
-                animalcv.responsibleid      = fish.responsibleid
-                animalcv.save(using=fishdb)
+                
 
                 
                 with connections[fishdb].cursor() as cursor:
-                    next_id = animalcv.curriculumvitaeid
+                    cursor.execute("SELECT NVL(MAX(ID), 0) + 1 FROM TICKATLAB_TEST.CURRICULUMVITAE")
+                    next_id = cursor.fetchone()[0]
+                    animalcv = AnimalCV()
+                    animalcv.projectid          = fish.projectid
+                    animalcv.numberofanimals    = fish.quantity
+                    animalcv.numberofreferencedanimals = fish.quantity
+                    animalcv.speciesid          = fish.specie
+                    animalcv.strainid           = fish.strainid
+                    animalcv.projectnumberid    = fish.projectnumberid
+                    animalcv.responsibleid      = fish.responsibleid
+                    animalcv.curriculumvitaeid  = next_id
+                    animalcv.save(using=fishdb)
                     cursor.execute("""
                         INSERT INTO TICKATLAB_TEST.CURRICULUMVITAE (
                             ID, TYPEID, LOCKED, TYPENAME, CHANGEDDATAFIELD, RECORDSTATEID,
